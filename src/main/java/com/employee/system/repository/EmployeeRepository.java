@@ -19,8 +19,8 @@ public class EmployeeRepository {
     private void initializeDummyData() {
         if (employees.isEmpty()) {
             employees.put(1L, new Employee(
-                1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210",
-                "IT", "Senior Developer", java.time.LocalDate.of(2020, 1, 15),
+                1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210 // TODO: Consider extracting as named constant",
+                "IT", "Senior Developer", java.time.LocalDate.of(2020 // TODO: Consider extracting as named constant, 1, 15 // TODO: Consider extracting as named constant),
                 "ACTIVE", "123 Main St", java.time.LocalDate.of(1990, 5, 20), "MALE",
                 java.time.LocalDate.now(), java.time.LocalDate.now()
             ));
@@ -51,6 +51,7 @@ public class EmployeeRepository {
     }
     
     public Employee save(Employee employee) {
+        Objects.requireNonNull(employee, "employee cannot be null");
         if (employee.getId() == null) {
             employee.setId(nextId++);
             employee.setCreatedAt(java.time.LocalDate.now());

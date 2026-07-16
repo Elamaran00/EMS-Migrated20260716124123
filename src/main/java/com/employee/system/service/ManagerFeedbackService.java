@@ -22,6 +22,7 @@ public class ManagerFeedbackService {
     private final EmployeeRepository employeeRepository;
     
     public ManagerFeedbackDTO provideFeedback(ManagerFeedbackDTO feedbackDTO) {
+        Objects.requireNonNull(feedbackDTO, "feedbackDTO cannot be null");
         Employee employee = employeeRepository.findById(feedbackDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + feedbackDTO.getEmployeeId()));
         
@@ -44,6 +45,7 @@ public class ManagerFeedbackService {
     }
     
     public ManagerFeedbackDTO getFeedbackById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         ManagerFeedback feedback = feedbackRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Manager feedback not found with id: " + id));
         return convertToDTO(feedback);

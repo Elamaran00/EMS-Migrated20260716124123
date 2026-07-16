@@ -20,6 +20,7 @@ public class EmployeeService {
     
     // Create Employee
     public EmployeeDTO createEmployee(EmployeeDTO employeeDTO) {
+        Objects.requireNonNull(employeeDTO, "employeeDTO cannot be null");
         Employee employee = new Employee();
         employee.setEmployeeId(employeeDTO.getEmployeeId());
         employee.setFirstName(employeeDTO.getFirstName());
@@ -40,6 +41,7 @@ public class EmployeeService {
     
     // Get Employee by ID
     public EmployeeDTO getEmployeeById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         Employee employee = employeeRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
         return convertToDTO(employee);
@@ -47,6 +49,7 @@ public class EmployeeService {
     
     // Get Employee by Employee ID
     public EmployeeDTO getEmployeeByEmployeeId(String employeeId) {
+        Objects.requireNonNull(employeeId, "employeeId cannot be null");
         Employee employee = employeeRepository.findByEmployeeId(employeeId)
             .orElseThrow(() -> new RuntimeException("Employee not found with employee id: " + employeeId));
         return convertToDTO(employee);
@@ -117,6 +120,7 @@ public class EmployeeService {
     
     // Change Employee Status
     public EmployeeDTO changeEmployeeStatus(Long id, String status) {
+        Objects.requireNonNull(status, "status cannot be null");
         Employee employee = employeeRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
         employee.setStatus(status);

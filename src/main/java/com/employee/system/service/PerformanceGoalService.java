@@ -22,6 +22,7 @@ public class PerformanceGoalService {
     private final EmployeeRepository employeeRepository;
     
     public PerformanceGoalDTO createGoal(PerformanceGoalDTO goalDTO) {
+        Objects.requireNonNull(goalDTO, "goalDTO cannot be null");
         Employee employee = employeeRepository.findById(goalDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + goalDTO.getEmployeeId()));
         
@@ -43,6 +44,7 @@ public class PerformanceGoalService {
     }
     
     public PerformanceGoalDTO getGoalById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         PerformanceGoal goal = goalRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Performance goal not found with id: " + id));
         return convertToDTO(goal);
@@ -91,6 +93,7 @@ public class PerformanceGoalService {
     }
     
     public PerformanceGoalDTO updateGoalProgress(Long id, Integer progressPercentage) {
+        Objects.requireNonNull(progressPercentage, "progressPercentage cannot be null");
         PerformanceGoal goal = goalRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Performance goal not found with id: " + id));
         

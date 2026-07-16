@@ -19,8 +19,8 @@ public class PerformanceGoalRepository {
     
     private void initializeDummyData() {
         if (goals.isEmpty()) {
-            Employee emp1 = new Employee(1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210",
-                "IT", "Senior Developer", java.time.LocalDate.of(2020, 1, 15),
+            Employee emp1 = new Employee(1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210 // TODO: Consider extracting as named constant",
+                "IT", "Senior Developer", java.time.LocalDate.of(2020 // TODO: Consider extracting as named constant, 1, 15 // TODO: Consider extracting as named constant),
                 "ACTIVE", "123 Main St", java.time.LocalDate.of(1990, 5, 20), "MALE",
                 java.time.LocalDate.now(), java.time.LocalDate.now());
             
@@ -43,6 +43,7 @@ public class PerformanceGoalRepository {
     }
     
     public PerformanceGoal save(PerformanceGoal goal) {
+        Objects.requireNonNull(goal, "goal cannot be null");
         if (goal.getId() == null) {
             goal.setId(nextId++);
             goal.setCreatedAt(java.time.LocalDate.now());

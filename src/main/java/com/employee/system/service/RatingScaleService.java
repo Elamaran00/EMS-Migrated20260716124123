@@ -18,12 +18,14 @@ public class RatingScaleService {
     private final RatingScaleRepository ratingScaleRepository;
 
     public RatingScaleDTO getRatingScaleById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         RatingScale rs = ratingScaleRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Rating scale not found with id: " + id));
         return toDTO(rs);
     }
 
     public RatingScaleDTO getRatingScaleByValue(Integer value) {
+        Objects.requireNonNull(value, "value cannot be null");
         RatingScale rs = ratingScaleRepository.findByRatingValue(value)
             .orElseThrow(() -> new RuntimeException("Rating scale not found with value: " + value));
         return toDTO(rs);
@@ -42,6 +44,7 @@ public class RatingScaleService {
     }
 
     public RatingScaleDTO createRatingScale(RatingScaleDTO dto) {
+        Objects.requireNonNull(dto, "dto cannot be null");
         RatingScale rs = new RatingScale();
         rs.setRatingValue(dto.getRatingValue());
         rs.setRatingLabel(dto.getRatingLabel());

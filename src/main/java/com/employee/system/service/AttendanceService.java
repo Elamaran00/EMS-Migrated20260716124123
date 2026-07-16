@@ -23,6 +23,7 @@ public class AttendanceService {
     
     // Mark Attendance
     public AttendanceDTO markAttendance(AttendanceDTO attendanceDTO) {
+        Objects.requireNonNull(attendanceDTO, "attendanceDTO cannot be null");
         Employee employee = employeeRepository.findById(attendanceDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + attendanceDTO.getEmployeeId()));
         
@@ -40,6 +41,7 @@ public class AttendanceService {
     
     // Get Attendance by ID
     public AttendanceDTO getAttendanceById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         Attendance attendance = attendanceRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Attendance not found with id: " + id));
         return convertToDTO(attendance);
@@ -47,6 +49,8 @@ public class AttendanceService {
     
     // Get Attendance for Employee on specific date
     public AttendanceDTO getAttendanceByEmployeeAndDate(Long employeeId, LocalDate date) {
+        Objects.requireNonNull(date, "date cannot be null");
+        Objects.requireNonNull(employeeId, "employeeId cannot be null");
         Employee employee = employeeRepository.findById(employeeId)
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + employeeId));
         
@@ -108,6 +112,8 @@ public class AttendanceService {
     
     // Get Attendance Summary for Employee
     public AttendanceSummary getAttendanceSummary(Long employeeId, LocalDate startDate, LocalDate endDate) {
+        Objects.requireNonNull(endDate, "endDate cannot be null");
+        Objects.requireNonNull(startDate, "startDate cannot be null");
         Employee employee = employeeRepository.findById(employeeId)
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + employeeId));
         

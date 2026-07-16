@@ -20,8 +20,8 @@ public class AttendanceRepository {
     
     private void initializeDummyData() {
         if (attendanceRecords.isEmpty()) {
-            Employee emp1 = new Employee(1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210",
-                "IT", "Senior Developer", LocalDate.of(2020, 1, 15),
+            Employee emp1 = new Employee(1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210 // TODO: Consider extracting as named constant",
+                "IT", "Senior Developer", LocalDate.of(2020 // TODO: Consider extracting as named constant, 1, 15 // TODO: Consider extracting as named constant),
                 "ACTIVE", "123 Main St", LocalDate.of(1990, 5, 20), "MALE",
                 LocalDate.now(), LocalDate.now());
             
@@ -48,6 +48,7 @@ public class AttendanceRepository {
     }
     
     public Attendance save(Attendance attendance) {
+        Objects.requireNonNull(attendance, "attendance cannot be null");
         if (attendance.getId() == null) {
             attendance.setId(nextId++);
             attendance.setCreatedAt(LocalDate.now());
@@ -99,6 +100,9 @@ public class AttendanceRepository {
     }
     
     public long countPresentDays(Employee employee, LocalDate startDate, LocalDate endDate) {
+        Objects.requireNonNull(endDate, "endDate cannot be null");
+        Objects.requireNonNull(startDate, "startDate cannot be null");
+        Objects.requireNonNull(employee, "employee cannot be null");
         return attendanceRecords.values().stream()
             .filter(a -> a.getEmployee().getId().equals(employee.getId()) &&
                         !a.getAttendanceDate().isBefore(startDate) &&

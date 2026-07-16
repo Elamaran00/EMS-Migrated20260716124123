@@ -23,6 +23,7 @@ public class LeaveRepository {
     }
 
     public Leave save(Leave leave) {
+        Objects.requireNonNull(leave, "leave cannot be null");
         if (leave.getId() == null) {
             leave.setId(nextId++);
             leave.setCreatedAt(LocalDate.now());
@@ -56,6 +57,9 @@ public class LeaveRepository {
     }
 
     public boolean hasOverlappingLeave(Employee employee, LocalDate start, LocalDate end) {
+        Objects.requireNonNull(end, "end cannot be null");
+        Objects.requireNonNull(start, "start cannot be null");
+        Objects.requireNonNull(employee, "employee cannot be null");
         return leaves.values().stream()
             .filter(l -> l.getEmployee() != null && l.getEmployee().getId().equals(employee.getId())
                 && ("PENDING".equals(l.getStatus()) || "APPROVED".equals(l.getStatus())))
@@ -63,6 +67,7 @@ public class LeaveRepository {
     }
 
     public long countTakenDaysByTypeAndYear(Employee employee, String type, int year) {
+        Objects.requireNonNull(type, "type cannot be null");
         return leaves.values().stream()
             .filter(l -> l.getEmployee() != null && l.getEmployee().getId().equals(employee.getId())
                 && type.equals(l.getLeaveType())

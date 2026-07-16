@@ -23,6 +23,7 @@ public class SalaryService {
     
     // Create/Add Salary
     public SalaryDTO addSalary(SalaryDTO salaryDTO) {
+        Objects.requireNonNull(salaryDTO, "salaryDTO cannot be null");
         Employee employee = employeeRepository.findById(salaryDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + salaryDTO.getEmployeeId()));
         
@@ -67,6 +68,7 @@ public class SalaryService {
     
     // Get Salary by ID
     public SalaryDTO getSalaryById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         Salary salary = salaryRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Salary not found with id: " + id));
         return convertToDTO(salary);
@@ -74,6 +76,9 @@ public class SalaryService {
     
     // Get Salary for Employee and Month/Year
     public SalaryDTO getSalaryByEmployeeAndMonth(Long employeeId, Integer month, Integer year) {
+        Objects.requireNonNull(year, "year cannot be null");
+        Objects.requireNonNull(month, "month cannot be null");
+        Objects.requireNonNull(employeeId, "employeeId cannot be null");
         Employee employee = employeeRepository.findById(employeeId)
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + employeeId));
         

@@ -15,6 +15,7 @@ public class DocumentRepository {
     private static Long nextId = 1L;
 
     public Document save(Document d) {
+        Objects.requireNonNull(d, "d cannot be null");
         if (d.getId() == null) {
             d.setId(nextId++);
             d.setCreatedAt(LocalDate.now());

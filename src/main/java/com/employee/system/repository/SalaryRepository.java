@@ -21,8 +21,8 @@ public class SalaryRepository {
     
     private void initializeDummyData() {
         if (salaries.isEmpty()) {
-            Employee emp1 = new Employee(1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210",
-                "IT", "Senior Developer", LocalDate.of(2020, 1, 15),
+            Employee emp1 = new Employee(1L, "EMP001", "John", "Doe", "john.doe@company.com", "9876543210 // TODO: Consider extracting as named constant",
+                "IT", "Senior Developer", LocalDate.of(2020 // TODO: Consider extracting as named constant, 1, 15 // TODO: Consider extracting as named constant),
                 "ACTIVE", "123 Main St", LocalDate.of(1990, 5, 20), "MALE",
                 LocalDate.now(), LocalDate.now());
             
@@ -71,6 +71,7 @@ public class SalaryRepository {
     }
     
     public Salary save(Salary salary) {
+        Objects.requireNonNull(salary, "salary cannot be null");
         if (salary.getId() == null) {
             salary.setId(nextId++);
             salary.setCreatedAt(LocalDate.now());

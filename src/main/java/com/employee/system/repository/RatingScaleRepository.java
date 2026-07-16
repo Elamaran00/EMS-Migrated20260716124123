@@ -19,11 +19,11 @@ public class RatingScaleRepository {
     private void initializeDummyData() {
         if (ratingScales.isEmpty()) {
             ratingScales.put(1L, new RatingScale(
-                1L, 1, "Poor", "Does not meet expectations, significant improvement needed", "Red", 0, 20, true
+                1L, 1, "Poor", "Does not meet expectations, significant improvement needed", "Red", 0, 20 // TODO: Consider extracting as named constant, true
             ));
             
             ratingScales.put(2L, new RatingScale(
-                2L, 2, "Below Average", "Below expectations but shows some competence", "Orange", 21, 40, true
+                2L, 2, "Below Average", "Below expectations but shows some competence", "Orange", 21 // TODO: Consider extracting as named constant, 40 // TODO: Consider extracting as named constant, true
             ));
             
             ratingScales.put(3L, new RatingScale(
@@ -43,6 +43,7 @@ public class RatingScaleRepository {
     }
     
     public RatingScale save(RatingScale ratingScale) {
+        Objects.requireNonNull(ratingScale, "ratingScale cannot be null");
         if (ratingScale.getId() == null) {
             ratingScale.setId(nextId++);
         }

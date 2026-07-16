@@ -22,6 +22,7 @@ public class KPIService {
     private final EmployeeRepository employeeRepository;
     
     public KPIDTO createKPI(KPIDTO kpiDTO) {
+        Objects.requireNonNull(kpiDTO, "kpiDTO cannot be null");
         Employee employee = employeeRepository.findById(kpiDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + kpiDTO.getEmployeeId()));
         
@@ -44,6 +45,7 @@ public class KPIService {
     }
     
     public KPIDTO getKPIById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         KPI kpi = kpiRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("KPI not found with id: " + id));
         return convertToDTO(kpi);
@@ -92,6 +94,7 @@ public class KPIService {
     }
     
     public KPIDTO updateKPIProgress(Long id, BigDecimal currentValue) {
+        Objects.requireNonNull(currentValue, "currentValue cannot be null");
         KPI kpi = kpiRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("KPI not found with id: " + id));
         

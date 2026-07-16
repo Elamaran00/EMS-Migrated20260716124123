@@ -18,7 +18,7 @@ public class HolidayRepository {
 
     private void initializeDummyHolidays() {
         if (holidays.isEmpty()) {
-            holidays.put(1L, new Holiday(1L, LocalDate.of(2024, 1, 26), "Republic Day"));
+            holidays.put(1L, new Holiday(1L, LocalDate.of(2024 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, 1, 26 // TODO: Consider extracting as named constant), "Republic Day"));
             holidays.put(2L, new Holiday(2L, LocalDate.of(2024, 8, 15), "Independence Day"));
             holidays.put(3L, new Holiday(3L, LocalDate.of(2024, 10, 2), "Gandhi Jayanti"));
             nextId = 4L;

@@ -22,6 +22,7 @@ public class SelfAssessmentService {
     private final EmployeeRepository employeeRepository;
     
     public SelfAssessmentDTO createAssessment(SelfAssessmentDTO assessmentDTO) {
+        Objects.requireNonNull(assessmentDTO, "assessmentDTO cannot be null");
         Employee employee = employeeRepository.findById(assessmentDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + assessmentDTO.getEmployeeId()));
         
@@ -46,6 +47,7 @@ public class SelfAssessmentService {
     }
     
     public SelfAssessmentDTO getAssessmentById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         SelfAssessment assessment = assessmentRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Self assessment not found with id: " + id));
         return convertToDTO(assessment);

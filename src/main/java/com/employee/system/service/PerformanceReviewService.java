@@ -22,6 +22,7 @@ public class PerformanceReviewService {
     private final EmployeeRepository employeeRepository;
     
     public PerformanceReviewDTO createReview(PerformanceReviewDTO reviewDTO) {
+        Objects.requireNonNull(reviewDTO, "reviewDTO cannot be null");
         Employee employee = employeeRepository.findById(reviewDTO.getEmployeeId())
             .orElseThrow(() -> new RuntimeException("Employee not found with id: " + reviewDTO.getEmployeeId()));
         
@@ -48,6 +49,7 @@ public class PerformanceReviewService {
     }
     
     public PerformanceReviewDTO getReviewById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         PerformanceReview review = reviewRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Performance review not found with id: " + id));
         return convertToDTO(review);
